@@ -1,5 +1,5 @@
 /* Kasta pinnarna — offline efter första besöket. */
-const CACHE = 'kotten-kastapinnarna-v10';
+const CACHE = 'kotten-kastapinnarna-v11';
 const ASSETS = [
   "index.html", "app.js", "kotten.js", "kotten/hej-utan.svg", "sma-ljud.js", "larare.html",
   "manifest.webmanifest", "icon-180.png",

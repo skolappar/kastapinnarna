@@ -757,10 +757,11 @@ function drawIntro() {
   demo.forEach(d => drawStickShape(cx + d.dx * len, cy + d.dy * len, d.ang, len, w, d.ljus, 1));
 
   if (window.KOTTEN) {
-    const ks = clamp(H * 0.17, 60, 150);
+    const ks = clamp(H * 0.17, 104, 140);
+    const kx = Math.max(W * 0.11, ks * 0.42 + 6);   // the whole figure on screen, also on a phone
     ctx.save();
-    el(W * 0.11, H * 0.955, ks * 0.30, ks * 0.06, 'rgba(90,70,45,.18)');
-    KOTTEN.drawAtFeet(ctx, W * 0.11, H * 0.945, ks, { wave: 0.6 + 0.4 * Math.sin(G.t * 2.4) });
+    el(kx, H * 0.955, ks * 0.30, ks * 0.06, 'rgba(90,70,45,.18)');
+    KOTTEN.drawAtFeet(ctx, kx, H * 0.945, ks, { wave: 0.6 + 0.4 * Math.sin(G.t * 2.4) });
     ctx.restore();
   }
 
