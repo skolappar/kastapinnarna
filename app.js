@@ -114,13 +114,15 @@ function layout() {
   /* mattan och pinnarna nere */
   L.matTop = H - L.matH;
   L.stickY = L.matTop + L.matH * 0.44;
-  L.sx0 = W * 0.16;
+  // a narrow phone: the sticks use the mat's whole width (Kotten stands below them), so a child can see their sides
+  L.sx0 = W < 560 ? W * 0.04 : W * 0.16;
   L.sx1 = W * 0.80;
   L.slotW = (L.sx1 - L.sx0) / 4;
   L.stickLen = Math.min(L.slotW * 0.80, 152);
   L.stickW = Math.max(9, L.stickLen * 0.22);
 
-  L.btnX = W * 0.925;
+  L.btnR = clamp(Math.min(L.matH * 0.19, W * 0.055), 24, 46);
+  L.btnX = Math.min(W * 0.925, W - L.btnR * 1.4 - 4);   // its pulsing ring (1.32 r) stays on the screen
   L.btnY = L.matTop + L.matH * 0.55;
   L.btnR = clamp(Math.min(L.matH * 0.19, W * 0.055), 24, 46);
 
